@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+    font-family: "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+}
+body {
+    margin: 0;
+    background-color: #FFF9E6; /* 改用活潑的淡黃色背景 */
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.resume {
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 10px 10px 0px #FFD32A; /* 硬派可愛的陰影風格 */
+    border: 5px solid #A67C52; /* 改為淺棕色邊框，視覺更柔和 */
+    border-radius: 40px;
+    overflow: hidden;
+}
+.left {
+    flex: 1.2;
+    background-color: #FFEDF1; 
+    padding: 30px;
+    border-right: 5px solid #A67C52;
+}
+.right {
+    flex: 2;
+    padding: 30px;
+    color: #333;
+}
+h1 { margin: 0; color: #FF1E56; font-size: 2.8rem; text-shadow: 2px 2px 0px #FFD1DC; }
+h2 { border-bottom: 5px solid #FFD32A; padding-bottom: 5px; margin-top: 15px; font-size: 1.6rem; color: #FF1E56; }
+h4 { color: #555; margin-bottom: 5px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+hr { border: none; border-top: 4px solid #A67C52; margin: 25px 0; border-radius: 2px; }
+
+p { font-size: 1rem; color: #444; font-weight: 500; }
+
+/* 按鈕樣式 */
+.btn1, .btn2 {
+    display: inline-block;
+    padding: 10px 25px;
+    margin-right: 10px;
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    font-weight: 900;
+    border: 3px solid #A67C52;
+}
+.btn1 { background-color: #FF5E78; color: #fff; }
+.btn2 { background-color: #54A0FF; color: #fff; }
+.btn1:hover, .btn2:hover { transform: translateY(-3px); box-shadow: 0 5px 0 #A67C52; }
+
+/* 專業技能: 4個一排與圓圈 */
+.list-skill {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+.list-skill li {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #333;
+}
+.circle {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: conic-gradient(#FF1E56 calc(var(--p) * 1%), #fff 0);
+    margin: 0 auto 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 3px solid #A67C52;
+}
+/* 為圓圈增加繽紛色彩 */
+.list-skill li:nth-child(2) .circle { background: conic-gradient(#FF9F43 calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(3) .circle { background: conic-gradient(#00D2D3 calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(4) .circle { background: conic-gradient(#54A0FF calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(5) .circle { background: conic-gradient(#5F27CD calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(6) .circle { background: conic-gradient(#FF1E56 calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(7) .circle { background: conic-gradient(#FF9F43 calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(8) .circle { background: conic-gradient(#00D2D3 calc(var(--p) * 1%), #fff 0); }
+.list-skill li:nth-child(9) .circle { background: conic-gradient(#54A0FF calc(var(--p) * 1%), #fff 0); }
+
+.circle::after {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    border-radius: 50%;
+    border: 2px solid #A67C52;
+}
+.circle span {
+    position: relative;
+    z-index: 1;
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+/* 程式技能: 文字左長條右 */
+.listProgram {
+    padding: 0;
+    list-style: none;
+}
+.listProgram li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.listProgram .prog-name {
+    width: 90px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #333;
+}
+.bar-bg {
+    flex: 1;
+    height: 16px;
+    background-color: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #A67C52;
+}
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF9F43, #FF1E56);
+    border-radius: 20px;
+}
+
+/* 右側列表美化 */
+.listExperience > li.year { font-weight: 900; color: #FF1E56; margin-bottom: 20px; font-size: 1.2rem; }
+.listExperience ul { margin-top: 8px; color: #444; font-size: 1rem; border-left: 3px solid #FFD32A; padding-left: 15px; }
+.block { margin-bottom: 30px; }
+
+/* 比賽經歷列表 */
+.right .block:last-child ul li {
+    list-style: none;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+.right .block:last-child ul li::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    color: #FFD32A;
+}
